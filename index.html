@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة الرواتب الصافية | Net Salary Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro.css" />
+</head>
+<body>
+  <!-- خلفية جمالية متحركة -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-container">
+    <!-- الهيدر -->
+    <header class="top-bar fade-in-down">
+      <div class="brand">
+        <div class="logo-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M6 12h.01M18 12h.01"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="appTitle">حاسبة الرواتب الصافية</h1>
+          <p data-i18n="appSubtitle">احسب صافي راتبك والضرائب والتأمينات بدقة واحترافية</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="langToggle" class="icon-btn" type="button" title="Switch Language">
+          <span class="btn-text">EN</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-grid">
+      <!-- عمود المدخلات -->
+      <section class="card glass fade-in-up delay-1">
+        <div class="card-header">
+          <h2 data-i18n="inputSectionTitle">بيانات الراتب والنظام</h2>
+          <span class="badge" data-i18n="instantBadge">تحديث فوري</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="countrySelect" data-i18n="countryLabel">الدولة / النظام</label>
+            <select id="countrySelect">
+              <option value="eg" data-i18n="countryEG">مصر (EGP) - نظام تقديري</option>
+              <option value="sa" data-i18n="countrySA">السعودية (SAR) - التأمينات</option>
+              <option value="ae" data-i18n="countryAE">الإمارات (AED) - بدون ضريبة دخل</option>
+              <option value="custom" data-i18n="countryCustom">نظام مخصص (تحديد النسب يدوياً)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="periodSelect" data-i18n="periodLabel">دورة الراتب</label>
+            <select id="periodSelect">
+              <option value="monthly" data-i18n="monthly">شهري</option>
+              <option value="annual" data-i18n="annual">سنوي</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="grossSalary" data-i18n="grossSalaryLabel">الراتب الأساسي الإجمالي</label>
+            <div class="input-with-unit">
+              <input id="grossSalary" type="number" min="0" step="100" value="15000" />
+              <span id="currencyUnit" class="unit-badge">EGP</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="socialRate" data-i18n="socialRateLabel">التأمينات الاجتماعية (%)</label>
+            <div class="input-with-unit">
+              <input id="socialRate" type="number" min="0" max="100" step="0.25" value="11" />
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taxRate" data-i18n="taxRateLabel">ضريبة الدخل التقديرية (%)</label>
+            <div class="input-with-unit">
+              <input id="taxRate" type="number" min="0" max="100" step="0.25" value="10" />
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="presetNote" class="helper-note" data-i18n="presetNoteEG">
+          * النسب في الأنظمة الجاهزة تقديرية ويمكنك تعديلها بحرية في أي وقت.
+        </p>
+
+        <!-- البدلات والإضافات -->
+        <div class="dynamic-section">
+          <div class="section-subhead">
+            <h3 data-i18n="allowancesTitle">البدلات والمكافآت (+)</h3>
+            <button id="addAllowanceBtn" type="button" class="mini-btn add-btn" data-i18n="addBtn">+ إضافة</button>
+          </div>
+          <div id="allowancesList" class="dynamic-list"></div>
+        </div>
+
+        <!-- الاستقطاعات الإضافية -->
+        <div class="dynamic-section">
+          <div class="section-subhead">
+            <h3 data-i18n="deductionsTitle">خصومات واستقطاعات إضافية (-)</h3>
+            <button id="addDeductionBtn" type="button" class="mini-btn sub-btn" data-i18n="addBtn">+ إضافة</button>
+          </div>
+          <div id="deductionsList" class="dynamic-list"></div>
+        </div>
+      </section>
+
+      <!-- عمود النتائج -->
+      <section class="results-column fade-in-up delay-2">
+        <!-- البطاقة الرئيسية لصافي الراتب -->
+        <div class="card net-hero">
+          <div class="net-hero-top">
+            <span class="hero-label" data-i18n="netSalaryLabel">صافي الراتب المستلم</span>
+            <span id="effectiveRatePill" class="pill">0% مستقطع</span>
+          </div>
+          <div class="net-amount-row">
+            <span id="netSalaryValue" class="net-value">0</span>
+            <span id="netCurrency" class="net-currency">EGP</span>
+          </div>
+          <div class="hero-sub">
+            <span data-i18n="annualEquivalent">المقابل السنوي:</span>
+            <strong id="annualNetValue">0 EGP</strong>
+          </div>
+        </div>
+
+        <!-- مخطط دائري تفاعلي + تفاصيل -->
+        <div class="card glass breakdown-card">
+          <h2 data-i18n="breakdownTitle">تحليل توزيع الراتب</h2>
+          <div class="chart-wrapper">
+            <div class="donut-container">
+              <svg viewBox="0 0 180 180" class="donut-svg">
+                <circle class="donut-bg" cx="90" cy="90" r="70"></circle>
+                <circle id="segNet" class="donut-seg seg-net" cx="90" cy="90" r="70"></circle>
+                <circle id="segTax" class="donut-seg seg-tax" cx="90" cy="90" r="70"></circle>
+                <circle id="segSocial" class="donut-seg seg-social" cx="90" cy="90" r="70"></circle>
+                <circle id="segOther" class="donut-seg seg-other" cx="90" cy="90" r="70"></circle>
+              </svg>
+              <div class="donut-center">
+                <span id="netPercentCenter">0%</span>
+                <small data-i18n="takeHomeShort">صافي</small>
+              </div>
+            </div>
+
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="dot dot-net"></span>
+                <span class="legend-label" data-i18n="legendNet">صافي الراتب</span>
+                <strong id="valNet">0</strong>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-gross"></span>
+                <span class="legend-label" data-i18n="legendGross">الإجمالي مع البدلات</span>
+                <strong id="valTotalGross">0</strong>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-social"></span>
+                <span class="legend-label" data-i18n="legendSocial">التأمينات</span>
+                <strong id="valSocial">0</strong>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-tax"></span>
+                <span class="legend-label" data-i18n="legendTax">الضرائب</span>
+                <strong id="valTax">0</strong>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-other"></span>
+                <span class="legend-label" data-i18n="legendOther">خصومات أخرى</span>
+                <strong id="valOtherDed">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="copyBtn" type="button" class="primary-btn" data-i18n="copySummary">نسخ الملخص</button>
+            <button id="printBtn" type="button" class="secondary-btn" data-i18n="printReport">طباعة التقرير</button>
+            <button id="resetBtn" type="button" class="ghost-btn" data-i18n="resetAll">إعادة ضبط</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- إشعار منبثق -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="1-.js"></script>
+</body>
+</html>
